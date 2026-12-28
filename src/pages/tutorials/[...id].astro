@@ -77,71 +77,60 @@ const jsonLd = [
 >
   <Fragment slot="margin">
     <p class="meta level">{entry.data.level}</p>
-    {
-      series && (
-        <p class="meta series-label">
-          <a href={`/tutorials/${entry.id.split('/')[0]}/`}>{series.name}</a> ·
-          part {series.order} of {seriesEntries.length}
-        </p>
-      )
-    }
+    {series && (
+      <p class="meta series-label">
+        <a href={`/tutorials/${entry.id.split('/')[0]}/`}>{series.name}</a> ·
+        part {series.order} of {seriesEntries.length}
+      </p>
+    )}
     <TableOfContents headings={headings} />
   </Fragment>
 
-  {
-    entry.data.archived && (
-      <p class="banner meta">
-        Archived — kept for reference, no longer maintained.
-      </p>
-    )
-  }
-  {
-    !entry.data.archived && stale && (
-      <p class="banner meta">
-        Heads up: this hasn't been reviewed in over two years and may be
-        outdated.
-      </p>
-    )
-  }
+  {entry.data.archived && (
+    <p class="banner meta">
+      Archived — kept for reference, no longer maintained.
+    </p>
+  )}
+  {!entry.data.archived && stale && (
+    <p class="banner meta">
+      Heads up: this hasn't been reviewed in over two years and may be outdated.
+    </p>
+  )}
 
   <Content />
   <Diagrams />
 
-  {
-    (prev || next) && (
-      <nav class="series-nav" aria-label="Series navigation">
-        {prev ? (
-          <a href={`/tutorials/${prev.id}/`} class="prev">
-            <span class="meta">← Previous in series</span>
-            <span>{prev.data.title}</span>
-          </a>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <a href={`/tutorials/${next.id}/`} class="next">
-            <span class="meta">Next in series →</span>
-            <span>{next.data.title}</span>
-          </a>
-        )}
-      </nav>
-    )
-  }
+  {(prev || next) && (
+    <nav class="series-nav" aria-label="Series navigation">
+      {prev ? (
+        <a href={`/tutorials/${prev.id}/`} class="prev">
+          <span class="meta">← Previous in series</span>
+          <span>{prev.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <a href={`/tutorials/${next.id}/`} class="next">
+          <span class="meta">Next in series →</span>
+          <span>{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )}
 
-  {
-    related.length > 0 && (
-      <footer class="related">
-        <h2>Keep learning</h2>
-        <ul>
-          {related.map((post) => (
-            <li>
-              <a href={`/tutorials/${post.id}/`}>{post.title}</a>
-            </li>
-          ))}
-        </ul>
-      </footer>
-    )
-  }
+  {related.length > 0 && (
+    <footer class="related">
+      <h2>Keep learning</h2>
+      <ul>
+        {related.map((post) => (
+          <li>
+            <a href={`/tutorials/${post.id}/`}>{post.title}</a>
+          </li>
+        ))}
+      </ul>
+    </footer>
+  )}
 </Article>
 
 <style>

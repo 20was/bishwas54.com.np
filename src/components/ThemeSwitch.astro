@@ -1,30 +1,26 @@
-{
-  /* Compact theme picker: one swatch per theme, radio semantics for
-     keyboard + screen readers. Auto = half light / half dark dot. */
-}
+{/* Compact theme picker: one swatch per theme, radio semantics for
+     keyboard + screen readers. Auto = half light / half dark dot. */}
 <theme-switch>
   <fieldset>
     <legend class="visually-hidden">Color theme</legend>
-    {
-      [
-        ['auto', 'Match system theme'],
-        ['light', 'Light theme'],
-        ['sepia', 'Sepia theme'],
-        ['dark', 'Dark theme'],
-      ].map(([value, label], i) => (
-        <label title={label} class={value}>
-          <input
-            type="radio"
-            name="theme"
-            value={value}
-            checked={i === 0}
-            class="visually-hidden"
-          />
-          <span class="swatch" aria-hidden="true" />
-          <span class="visually-hidden">{label}</span>
-        </label>
-      ))
-    }
+    {[
+      ['auto', 'Match system theme'],
+      ['light', 'Light theme'],
+      ['sepia', 'Sepia theme'],
+      ['dark', 'Dark theme'],
+    ].map(([value, label], i) => (
+      <label title={label} class={value}>
+        <input
+          type="radio"
+          name="theme"
+          value={value}
+          checked={i === 0}
+          class="visually-hidden"
+        />
+        <span class="swatch" aria-hidden="true" />
+        <span class="visually-hidden">{label}</span>
+      </label>
+    ))}
   </fieldset>
 </theme-switch>
 

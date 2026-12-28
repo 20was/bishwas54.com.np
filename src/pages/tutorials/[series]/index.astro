@@ -61,28 +61,25 @@ const fmt = (d: Date) =>
     <p class="meta kicker">Series</p>
     <h1>{name}</h1>
     <p class="lede">
-      {lessons.length} part{lessons.length > 1 ? 's' : ''} · about {
-        totalMinutes
-      }
+      {lessons.length} part{lessons.length > 1 ? 's' : ''} · about{' '}
+      {totalMinutes}
       min total. Written in order — start at part 1.
     </p>
     <ol class="lessons">
-      {
-        lessons.map((l) => (
-          <li>
-            <p class="meta">Part {l.data.series?.order}</p>
-            <a href={`/tutorials/${l.id}/`}>{l.data.title}</a>
-            <p class="description">{l.data.description}</p>
-            <p class="meta">
-              <time datetime={l.data.datePublished.toISOString().slice(0, 10)}>
-                {fmt(l.data.datePublished)}
-              </time>
-              {' · '}
-              {readingMinutes(l.body ?? '')} min · {l.data.level}
-            </p>
-          </li>
-        ))
-      }
+      {lessons.map((l) => (
+        <li>
+          <p class="meta">Part {l.data.series?.order}</p>
+          <a href={`/tutorials/${l.id}/`}>{l.data.title}</a>
+          <p class="description">{l.data.description}</p>
+          <p class="meta">
+            <time datetime={l.data.datePublished.toISOString().slice(0, 10)}>
+              {fmt(l.data.datePublished)}
+            </time>
+            {' · '}
+            {readingMinutes(l.body ?? '')} min · {l.data.level}
+          </p>
+        </li>
+      ))}
     </ol>
   </div>
 </Base>

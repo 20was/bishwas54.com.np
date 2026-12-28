@@ -40,31 +40,25 @@ const fmt = (d: Date) =>
   jsonLd={jsonLd}
 >
   <article class="article">
-    {
-      /* The notebook margin: metadata lives beside the prose on wide screens,
-        folds above it on narrow ones. */
-    }
+    {/* The notebook margin: metadata lives beside the prose on wide screens,
+        folds above it on narrow ones. */}
     <div class="margin">
       <div class="margin-inner">
-        {
-          datePublished && (
-            <p class="meta">
-              <time datetime={datePublished.toISOString().slice(0, 10)}>
-                {fmt(datePublished)}
-              </time>
-            </p>
-          )
-        }
-        {
-          dateUpdated && (
-            <p class="meta updated">
-              Updated{' '}
-              <time datetime={dateUpdated.toISOString().slice(0, 10)}>
-                {fmt(dateUpdated)}
-              </time>
-            </p>
-          )
-        }
+        {datePublished && (
+          <p class="meta">
+            <time datetime={datePublished.toISOString().slice(0, 10)}>
+              {fmt(datePublished)}
+            </time>
+          </p>
+        )}
+        {dateUpdated && (
+          <p class="meta updated">
+            Updated{' '}
+            <time datetime={dateUpdated.toISOString().slice(0, 10)}>
+              {fmt(dateUpdated)}
+            </time>
+          </p>
+        )}
         {readingMinutes && <p class="meta">{readingMinutes} min read</p>}
         <slot name="margin" />
       </div>

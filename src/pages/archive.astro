@@ -43,27 +43,25 @@ const fmt = (d: Date) =>
   <div class="archive">
     <h1>Archive</h1>
     <p class="lede">Everything, newest first.</p>
-    {
-      [...byYear.entries()].map(([year, yearPosts]) => (
-        <section aria-labelledby={`y${year}`}>
-          <h2 id={`y${year}`}>{year}</h2>
-          <ul>
-            {yearPosts.map((post) => (
-              <li>
-                <time
-                  class="meta"
-                  datetime={post.date.toISOString().slice(0, 10)}
-                >
-                  {fmt(post.date)}
-                </time>
-                <a href={post.href}>{post.title}</a>
-                <span class="meta kind">{post.kind}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
+    {[...byYear.entries()].map(([year, yearPosts]) => (
+      <section aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`}>{year}</h2>
+        <ul>
+          {yearPosts.map((post) => (
+            <li>
+              <time
+                class="meta"
+                datetime={post.date.toISOString().slice(0, 10)}
+              >
+                {fmt(post.date)}
+              </time>
+              <a href={post.href}>{post.title}</a>
+              <span class="meta kind">{post.kind}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </Base>
 

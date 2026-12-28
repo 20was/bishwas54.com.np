@@ -58,15 +58,13 @@ const blocks = [webSiteJsonLd(), ...jsonLd];
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    {
-      blocks.map((block) => (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify(block)}
-          is:inline
-        />
-      ))
-    }
+    {blocks.map((block) => (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(block)}
+        is:inline
+      />
+    ))}
 
     <link
       rel="preload"
@@ -100,7 +98,9 @@ const blocks = [webSiteJsonLd(), ...jsonLd];
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <SiteHeader />
     <main id="main">
       <slot />
