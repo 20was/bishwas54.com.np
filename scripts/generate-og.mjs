@@ -109,10 +109,10 @@ async function collect(collection, kicker) {
   // Series lessons nest one level (<series>/<slug>.mdx) — walk recursively.
   const files = (
     await readdir(dir, { recursive: true }).catch(() => [])
-  ).filter((f) => f.endsWith('.mdx'));
+  ).filter((f) => /\/.+\.mdx?$|^[^/]+\.mdx$/.test(f));
   for (const file of files) {
     const source = await readFile(join(dir, file), 'utf8');
-    const id = file.replace('.mdx', '');
+    const id = file.replace(/\.mdx?$/, '');
     const title = source.match(/^title:\s*['"]?(.+?)['"]?\s*$/m)?.[1] ?? id;
     await mkdir(dirname(join(outDir, file)), { recursive: true });
     await renderTo(join(outDir, `${id}.png`), { title, kicker });

@@ -1,0 +1,99 @@
+---
+/* Turns ```mermaid code blocks into diagrams in the reader's browser. The
+ * library loads only when a diagram is near the screen, so pages without
+ * diagrams never download it. Without JavaScript the source stays readable. */
+---
+
+<script>
+  const blocks = [
+    ...document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"]'),
+  ];
+  const diagrams = new Map<HTMLElement, string>();
+  let count = 0;
+
+  async function draw(figure: HTMLElement, source: string) {
+    const { default: mermaid } = await import('mermaid');
+    const css = getComputedStyle(document.documentElement);
+    const color = (name: string) => css.getPropertyValue(name).trim();
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      themeVariables: {
+        darkMode: document.documentElement.dataset.theme === 'dark',
+        background: color('--bg'),
+        primaryColor: color('--accent-soft'),
+        primaryTextColor: color('--text'),
+        primaryBorderColor: color('--accent'),
+        secondaryColor: color('--bg-raised'),
+        tertiaryColor: color('--bg-raised'),
+        lineColor: color('--text-soft'),
+        textColor: color('--text'),
+        noteBkgColor: color('--bg-raised'),
+        noteTextColor: color('--text'),
+        noteBorderColor: color('--line-strong'),
+        edgeLabelBackground: color('--bg'),
+      },
+    });
+    const { svg } = await mermaid.render(`diagram-${count++}`, source);
+    figure.innerHTML = svg;
+    // Keep labels readable on phones: a wide diagram scrolls, not shrinks.
+    const drawing = figure.querySelector('svg')!;
+    const width = Math.min(drawing.viewBox.baseVal.width, 560);
+    drawing.style.minWidth = `${width}px`;
+    // The wrapper is the labelled image.
+    drawing.setAttribute('aria-hidden', 'true');
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        const pre = target.querySelector('pre')!;
+        const source = [...pre.querySelectorAll('.ec-line')]
+          .map((line) => (line.textContent ?? '').replace(/\n$/, ''))
+          .join('\n');
+        const figure = document.createElement('div');
+        figure.className = 'diagram';
+        figure.tabIndex = 0;
+        figure.setAttribute('role', 'img');
+        const label = target.previousElementSibling?.textContent?.trim();
+        figure.setAttribute('aria-label', `Diagram: ${label ?? 'see text'}`);
+        draw(figure, source)
+          .then(() => {
+            target.replaceWith(figure);
+            diagrams.set(figure, source);
+          })
+          .catch((error: unknown) => {
+            console.error('Diagram could not be drawn', error);
+          });
+      }
+    },
+    { rootMargin: '800px' },
+  );
+  for (const pre of blocks) {
+    observer.observe(pre.closest('.expressive-code') ?? pre);
+  }
+
+  // Redraw in the new colors when the reader switches theme.
+  new MutationObserver(() => {
+    for (const [figure, source] of diagrams) void draw(figure, source);
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+</script>
+
+<style is:global>
+  .diagram {
+    margin-block: var(--space-4);
+    overflow-x: auto;
+  }
+
+  .diagram svg {
+    display: block;
+    height: auto;
+    margin-inline: auto;
+  }
+</style>

@@ -68,3 +68,27 @@ test('404 page offers a way back', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('link', { name: /home page/ })).toBeVisible();
 });
+
+test('every diagram on a page is drawn', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  for (const slug of [
+    'identity-basics',
+    'oauth-vs-oidc-vs-saml',
+    'least-privilege',
+    'short-lived-credentials',
+    'zero-standing-prod-access',
+  ]) {
+    await page.goto(`/tutorials/platform-engineering/${slug}/`);
+    const sources = page.locator('pre[data-language="mermaid"]');
+    const total = await sources.count();
+    expect(total).toBeGreaterThan(1);
+    // Diagrams load when near the screen, so walk down the page.
+    await expect(async () => {
+      await page.mouse.wheel(0, 900);
+      expect(await sources.count()).toBe(0);
+    }).toPass({ intervals: [50], timeout: 15_000 });
+    await expect(page.locator('.diagram svg')).toHaveCount(total);
+  }
+  expect(errors).toEqual([]);
+});

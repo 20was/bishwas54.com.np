@@ -13,7 +13,10 @@ const common = {
 };
 
 const tutorials = defineCollection({
-  loader: glob({ base: './src/content/tutorials', pattern: '**/*.mdx' }),
+  loader: glob({
+    base: './src/content/tutorials',
+    pattern: ['**/*.mdx', '*/*.md'],
+  }),
   schema: z.object({
     ...common,
     level: z.enum(['beginner', 'intermediate']).default('beginner'),

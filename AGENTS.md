@@ -36,6 +36,13 @@ Personal learning notebook of Bishwas Adhikari: beginner-friendly tutorials and 
 - Secrets (fine-grained PATs, least privilege): blog repo `LESSONS_SYNC_TOKEN` = read-only Contents on self-learn-docs; lab repo `BLOG_DISPATCH_TOKEN` = Contents read/write on this repo (dispatch only).
 - `src/content/notes/` remains manually authored (via the `new-post` skill). The sync refuses to write into collections not listed in [scripts/sync/config.mjs](scripts/sync/config.mjs).
 
+## Platform Engineering series (published by script, no PR)
+
+- `src/content/tutorials/platform-engineering/*.md` is GENERATED. A script on Bishwas's computer copies finished pages from a private learning repo, commits to `main` and Workers Builds deploys. No tokens, dispatch or PR. Never hand-edit these files: the next publish overwrites them.
+- They are `.md`, not `.mdx`, so `{` and `<` in lessons need no escaping. They are not in `sync-manifest.json`, and the lab sync never touches them.
+- ` ```mermaid ` blocks become diagrams in the browser through [Diagrams.astro](src/components/Diagrams.astro), which follows the reader's theme.
+- This repo is public: never add the private repo's name or links to it.
+
 ## Conventions
 
 - URLs always end with a trailing slash; `trailingSlash: 'always'` + directory build format are load-bearing for SEO on Cloudflare — do not change.

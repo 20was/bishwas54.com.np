@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
+import Diagrams from '../../components/Diagrams.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import { readingMinutes } from '../../lib/reading-time';
 import { relatedPosts } from '../../lib/related';
@@ -104,6 +105,7 @@ const jsonLd = [
   }
 
   <Content />
+  <Diagrams />
 
   {
     (prev || next) && (
