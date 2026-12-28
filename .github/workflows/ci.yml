@@ -22,6 +22,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Packages that build the public pages: a high or critical advisory
+      # fails the check. Dev-only advisories are Dependabot's job.
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Typecheck
         run: npm run check
 

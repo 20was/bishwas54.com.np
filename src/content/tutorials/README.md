@@ -2,8 +2,8 @@
 
 Every `.mdx` file in this directory is a **generated artifact**, synced
 one-way from the private study lab **20was/self-learn-docs** by
-`scripts/sync-content.mjs` (triggered via `.github/workflows/sync-lessons.yml`,
-which opens a PR on the `automation/sync-lessons` branch).
+`scripts/sync-content.mjs`, run by hand. The `.md` files in
+`platform-engineering/` come from a separate publish script: see `AGENTS.md`.
 
 ## Ownership contract
 

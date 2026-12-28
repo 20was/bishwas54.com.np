@@ -47,10 +47,8 @@ sections, quiz components, or Quiz JSON-LD to anything.
 
 ## Sync operations (tutorials)
 
-- Automated path: he pushes notes to the lab → `notify-blog.yml`
-  dispatches (with commit SHA) → this repo's `sync-lessons.yml` runs
-  `scripts/sync-content.mjs` against that exact SHA → PR on
-  `automation/sync-lessons` → ci.yml validates → he merges → auto-deploy.
+- There is no automatic sync since 2026-12-29. If an old lesson must change,
+  edit the note in the lab, run the sync by hand and open a PR.
 - Local commands: `npm run content:sync:dry-run` (preview),
   `npm run content:validate`, `npm run content:sync` (apply). Default lab
   path `~/Desktop/Self-Learn-Docs`, override with `--lab <path>`.

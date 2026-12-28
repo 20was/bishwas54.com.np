@@ -1,0 +1,32 @@
+# One or two grouped pull requests a week instead of one per package, and a
+# version must be 7 days old first, so a bad release is usually caught before
+# it reaches this repo. Security fixes are not held back by the cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      production:
+        dependency-type: production
+      development:
+        dependency-type: development
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+    ignore:
+      # AGENTS.md: stay on TypeScript 5.9 until astro check supports newer.
+      - dependency-name: typescript
+        update-types:
+          ['version-update:semver-minor', 'version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

@@ -41,11 +41,16 @@
     "pagefind": "^1.5.2",
     "prettier": "^3.9.6",
     "prettier-plugin-astro": "^0.14.1",
-    "satori": "^0.29.0",
+    "satori": "^0.67.1",
     "typescript": "~5.9",
     "typescript-eslint": "^8.66.0",
     "vitest": "^4.1.10",
     "wrangler": "^4.120.0",
     "yaml": "^2.9.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   }
 }

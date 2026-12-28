@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "sourceRepository": "20was/self-learn-docs",
-  "sourceCommit": "2896a81e966afd3d1d66b9480344e31fe4aa669d",
+  "sourceCommit": "0eaf4841811fb35b69d356a33ec27f479c35d53f",
   "documents": {
     "net-aws-01": {
       "sourcePath": "networking-lab/02-aws/01-vpc.md",
@@ -57,7 +57,7 @@
       "previousRoutes": [
         "networking-and-ip-addresses"
       ],
-      "bodyHash": "sha256:f3b7e75e89630ff001c120bb071fbbe5344da27f091310d16f54def44d33d9be",
+      "bodyHash": "sha256:b08212727566fe883fd3a1602ce516765b492172e03d64d85e71bc3b9e8c9b84",
       "status": "published"
     },
     "net-foundations-02": {
