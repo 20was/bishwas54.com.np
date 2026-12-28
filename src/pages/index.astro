@@ -87,22 +87,22 @@ const fmt = (d: Date) =>
     </p>
 
     <section aria-labelledby="recent">
-      <h2 id="recent" class="meta">Recent writing</h2>
+      <h2 id="recent" class="meta">
+        Recent writing
+      </h2>
       <ul class="posts">
-        {
-          recent.map((post) => (
-            <li>
-              <p class="meta kind">
-                {post.kind} ·{' '}
-                <time datetime={post.date.toISOString().slice(0, 10)}>
-                  {fmt(post.date)}
-                </time>
-              </p>
-              <a href={post.href}>{post.title}</a>
-              <p class="description">{post.description}</p>
-            </li>
-          ))
-        }
+        {recent.map((post) => (
+          <li>
+            <p class="meta kind">
+              {post.kind} ·{' '}
+              <time datetime={post.date.toISOString().slice(0, 10)}>
+                {fmt(post.date)}
+              </time>
+            </p>
+            <a href={post.href}>{post.title}</a>
+            <p class="description">{post.description}</p>
+          </li>
+        ))}
       </ul>
     </section>
   </div>

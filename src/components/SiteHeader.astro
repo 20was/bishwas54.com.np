@@ -13,21 +13,21 @@ const current = Astro.url.pathname;
 
 <header class="site-header">
   <div class="inner">
-    <a class="wordmark" href="/">Bishwas Adhikari</a>
+    <a class="wordmark" href="/">
+      Bishwas Adhikari
+    </a>
     <nav aria-label="Site">
       <ul>
-        {
-          nav.map(([label, href]) => (
-            <li>
-              <a
-                href={href}
-                aria-current={current.startsWith(href) ? 'page' : undefined}
-              >
-                {label}
-              </a>
-            </li>
-          ))
-        }
+        {nav.map(([label, href]) => (
+          <li>
+            <a
+              href={href}
+              aria-current={current.startsWith(href) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
     <ThemeSwitch />

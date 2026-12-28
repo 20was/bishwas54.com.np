@@ -26,27 +26,23 @@ const fmt = (d: Date) =>
       Small things I learned, written down before they escape. Shorter and
       rougher than tutorials — that's the point.
     </p>
-    {
-      notes.length === 0 ? (
-        <p class="empty">No notes yet. The first ones land soon.</p>
-      ) : (
-        <ul class="posts">
-          {notes.map((n) => (
-            <li>
-              <p class="meta">
-                <time
-                  datetime={n.data.datePublished.toISOString().slice(0, 10)}
-                >
-                  {fmt(n.data.datePublished)}
-                </time>
-              </p>
-              <a href={`/notes/${n.id}/`}>{n.data.title}</a>
-              <p class="description">{n.data.description}</p>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    {notes.length === 0 ? (
+      <p class="empty">No notes yet. The first ones land soon.</p>
+    ) : (
+      <ul class="posts">
+        {notes.map((n) => (
+          <li>
+            <p class="meta">
+              <time datetime={n.data.datePublished.toISOString().slice(0, 10)}>
+                {fmt(n.data.datePublished)}
+              </time>
+            </p>
+            <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+            <p class="description">{n.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </Base>
 

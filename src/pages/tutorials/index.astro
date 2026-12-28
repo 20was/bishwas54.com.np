@@ -44,49 +44,24 @@ const fmt = (d: Date) =>
     <p class="lede">
       Longer lessons, written for beginners in plain words, one idea at a time.
     </p>
-    {
-      tutorials.length === 0 && (
-        <p class="empty">
-          Nothing here yet — the first tutorials are being written. Check back
-          soon.
-        </p>
-      )
-    }
-    {
-      [...seriesGroups.entries()].map(([name, group]) => (
-        <section class="series" aria-label={`Series: ${name}`}>
-          <h2 class="meta series-title">
-            <a href={`/tutorials/${group[0]?.id.split('/')[0]}/`}>
-              Series · {name} — {group.length} part
-              {group.length > 1 ? 's' : ''}
-            </a>
-          </h2>
-          <ul class="posts">
-            {group.map((t) => (
-              <li>
-                <p class="meta">Part {t.data.series?.order}</p>
-                <a href={`/tutorials/${t.id}/`}>{t.data.title}</a>
-                <p class="description">{t.data.description}</p>
-                <p class="meta">
-                  <time
-                    datetime={t.data.datePublished.toISOString().slice(0, 10)}
-                  >
-                    {fmt(t.data.datePublished)}
-                  </time>
-                  {' · '}
-                  {readingMinutes(t.body ?? '')} min · {t.data.level}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-    {
-      standalone.length > 0 && (
+    {tutorials.length === 0 && (
+      <p class="empty">
+        Nothing here yet — the first tutorials are being written. Check back
+        soon.
+      </p>
+    )}
+    {[...seriesGroups.entries()].map(([name, group]) => (
+      <section class="series" aria-label={`Series: ${name}`}>
+        <h2 class="meta series-title">
+          <a href={`/tutorials/${group[0]?.id.split('/')[0]}/`}>
+            Series · {name} — {group.length} part
+            {group.length > 1 ? 's' : ''}
+          </a>
+        </h2>
         <ul class="posts">
-          {standalone.map((t) => (
+          {group.map((t) => (
             <li>
+              <p class="meta">Part {t.data.series?.order}</p>
               <a href={`/tutorials/${t.id}/`}>{t.data.title}</a>
               <p class="description">{t.data.description}</p>
               <p class="meta">
@@ -101,8 +76,25 @@ const fmt = (d: Date) =>
             </li>
           ))}
         </ul>
-      )
-    }
+      </section>
+    ))}
+    {standalone.length > 0 && (
+      <ul class="posts">
+        {standalone.map((t) => (
+          <li>
+            <a href={`/tutorials/${t.id}/`}>{t.data.title}</a>
+            <p class="description">{t.data.description}</p>
+            <p class="meta">
+              <time datetime={t.data.datePublished.toISOString().slice(0, 10)}>
+                {fmt(t.data.datePublished)}
+              </time>
+              {' · '}
+              {readingMinutes(t.body ?? '')} min · {t.data.level}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </Base>
 

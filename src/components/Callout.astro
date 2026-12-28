@@ -10,7 +10,9 @@ const labels = { note: 'Note', tip: 'Tip', warning: 'Watch out' };
 
 <aside class={`callout ${type}`} role="note">
   <p class="meta label">{title ?? labels[type]}</p>
-  <div class="content"><slot /></div>
+  <div class="content">
+    <slot />
+  </div>
 </aside>
 
 <style>
