@@ -46,6 +46,7 @@ function template({ title, kicker }) {
         justifyContent: 'space-between',
         background: COLORS.bg,
         borderLeft: `14px solid ${COLORS.accent}`,
+        boxSizing: 'border-box',
         padding: '70px 80px',
         fontFamily: 'Literata',
       },
